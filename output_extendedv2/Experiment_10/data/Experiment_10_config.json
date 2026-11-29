@@ -1,0 +1,73 @@
+{
+  "experiment_id": "Experiment_10",
+  "experiment_num": 10,
+  "name": "Ablation: Warmup=10",
+  "description": "Testing warmup_trials: 10",
+  "timestamp": "2026-01-02 16:06:54",
+  "datasets": {
+    "segment": "167149",
+    "vehicle": "167185",
+    "kc1": "167181",
+    "credit-g": "167190",
+    "blood-transfusion": "167184",
+    "australian": "167104"
+  },
+  "n_seeds": 10,
+  "n_trials": 50,
+  "methods": [
+    "random",
+    "tpe",
+    "gpbo",
+    "smac",
+    "echo"
+  ],
+  "search_space": {
+    "batch_size": [
+      16,
+      512
+    ],
+    "batch_size_log": true,
+    "learning_rate": [
+      0.0001001,
+      0.0999
+    ],
+    "learning_rate_log": true,
+    "momentum": [
+      0.1001,
+      0.9899
+    ],
+    "weight_decay": [
+      1.001e-05,
+      0.0999
+    ],
+    "weight_decay_log": true,
+    "num_layers": [
+      1,
+      5
+    ],
+    "max_units": [
+      64,
+      1024
+    ],
+    "max_units_log": true,
+    "max_dropout": [
+      0.001,
+      0.999
+    ],
+    "epoch": 50
+  },
+  "echo_config": {
+    "warmup_trials": 10,
+    "echo_ratio": 1.0,
+    "exploration_noise": 0.05,
+    "update_frequency": 1,
+    "verbose": false,
+    "exploration_strategy": "restart",
+    "initial_exploration": 0.3,
+    "min_exploration": 0.1,
+    "restart_patience": 15,
+    "n_regions": 3,
+    "ucb_beta": 2.0,
+    "smart_noise": true
+  }
+}

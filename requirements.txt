@@ -1,0 +1,16 @@
+# Package versions under which the committed logs are reproduced trial for trial
+# (Python 3.10.12)
+optuna==4.6.0
+yahpo-gym==1.0.2
+ConfigSpace==0.6.1
+onnxruntime==1.23.2
+scikit-learn==1.7.2
+scipy==1.15.3
+numpy==1.26.4
+pandas==2.3.3
+matplotlib==3.10.9
+more-itertools==11.1.0
+
+# Only for the reference-package baseline (run_followup_experiments.py --part reference).
+# The CPU build is enough: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# torch==2.14.1

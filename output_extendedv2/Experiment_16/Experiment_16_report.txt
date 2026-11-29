@@ -1,0 +1,221 @@
+================================================================================
+  ECHO EXPERIMENT REPORT - EXPERIMENT_16
+================================================================================
+
+--------------------------------------------------------------------------------
+  1. EXPERIMENT IDENTIFICATION
+--------------------------------------------------------------------------------
+
+  Experiment ID:    Experiment_16
+  Experiment #:     16
+  Name:             Efficiency: 100 trials
+  Description:      Sample efficiency with 100 trials
+  Timestamp:        2026-01-02 16:06:54
+  Output Directory: output_extendedv2/Experiment_16
+
+--------------------------------------------------------------------------------
+  2. EXPERIMENT CONFIGURATION
+--------------------------------------------------------------------------------
+
+  Datasets (6):
+    - segment              (task_id: 167149)
+    - vehicle              (task_id: 167185)
+    - kc1                  (task_id: 167181)
+    - credit-g             (task_id: 167190)
+    - blood-transfusion    (task_id: 167184)
+    - australian           (task_id: 167104)
+
+  Seeds:    10
+  Trials:   100
+  Methods:  Random, TPE, GP-BO, SMAC, ECHO
+
+  Total Runs: 6 × 10 × 5 = 300
+
+--------------------------------------------------------------------------------
+  3. HYPERPARAMETER SEARCH SPACE
+--------------------------------------------------------------------------------
+
+  Parameter            Range                          Scale     
+  ------------------------------------------------------------
+  batch_size           [16, 512]                    log
+  learning_rate        [1.00e-04, 9.99e-02]           log
+  momentum             [0.1001, 0.9899]                  linear
+  weight_decay         [1.00e-05, 9.99e-02]           log
+  num_layers           [1, 5]                        linear
+  max_units            [64, 1024]                   log
+  max_dropout          [0.001, 0.999]                    linear
+  epoch                50 (fixed)
+
+--------------------------------------------------------------------------------
+  4. ECHO SAMPLER CONFIGURATION
+--------------------------------------------------------------------------------
+
+  Parameter                 Value                Description
+  ----------------------------------------------------------------------
+  warmup_trials             5                    Initial random trials
+  echo_ratio                1.0                  CF vs TPE ratio (1.0=100% CF)
+  exploration_noise         0.05                 Noise magnitude
+  update_frequency          1                    GP update frequency
+  exploration_strategy      restart              Exploration mode
+  initial_exploration       0.3                  Initial exploration rate
+  min_exploration           0.1                  Minimum exploration rate
+  restart_patience          20                   Trials before restart
+  smart_noise               1                    Use sensitivity-based noise
+  ucb_beta                  2.0                  UCB exploration coefficient
+  n_regions                 3                    Multi-region count
+
+--------------------------------------------------------------------------------
+  5. PER-DATASET RESULTS
+--------------------------------------------------------------------------------
+
+  [SEGMENT]
+  ------------------------------------------------------------
+  Random          98.45% ± 0.11%
+  TPE             99.10% ± 0.24%
+  GP-BO           99.37% ± 0.04%
+  SMAC            99.03% ± 0.21%
+  ECHO            99.35% ± 0.11%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +0.90% (p=0.0020**, d=8.28)
+    vs TPE       : +0.25% (p=0.0137*, d=1.34)
+    vs GP-BO     : -0.02% (p=0.6953, d=-0.26)
+    vs SMAC      : +0.32% (p=0.0020**, d=1.88)
+
+  [VEHICLE]
+  ------------------------------------------------------------
+  Random          96.95% ± 0.42%
+  TPE             97.64% ± 0.13%
+  GP-BO           97.62% ± 0.23%
+  SMAC            97.42% ± 0.18%
+  ECHO            97.75% ± 0.15%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +0.80% (p=0.0039**, d=2.52)
+    vs TPE       : +0.11% (p=0.1602, d=0.76)
+    vs GP-BO     : +0.13% (p=0.1309, d=0.66)
+    vs SMAC      : +0.33% (p=0.0039**, d=1.97)
+
+  [KC1]
+  ------------------------------------------------------------
+  Random          89.39% ± 1.79%
+  TPE             91.75% ± 2.31%
+  GP-BO           94.00% ± 0.16%
+  SMAC            89.72% ± 5.37%
+  ECHO            93.19% ± 1.93%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +3.79% (p=0.0020**, d=2.04)
+    vs TPE       : +1.43% (p=0.1602, d=0.67)
+    vs GP-BO     : -0.81% (p=0.2324, d=-0.60)
+    vs SMAC      : +3.47% (p=0.0840, d=0.86)
+
+  [CREDIT-G]
+  ------------------------------------------------------------
+  Random          86.41% ± 2.00%
+  TPE             90.42% ± 2.22%
+  GP-BO           94.94% ± 0.53%
+  SMAC            88.76% ± 4.77%
+  ECHO            91.17% ± 2.97%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +4.76% (p=0.0020**, d=1.88)
+    vs TPE       : +0.75% (p=0.6250, d=0.28)
+    vs GP-BO     : -3.76% (p=0.0059**, d=-1.77)
+    vs SMAC      : +2.41% (p=0.3223, d=0.61)
+
+  [BLOOD-TRANSFUSION]
+  ------------------------------------------------------------
+  Random          80.27% ± 1.92%
+  TPE             83.92% ± 1.78%
+  GP-BO           87.09% ± 0.50%
+  SMAC            84.19% ± 0.98%
+  ECHO            84.24% ± 5.44%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +3.97% (p=0.0840, d=0.97)
+    vs TPE       : +0.32% (p=0.0840, d=0.08)
+    vs GP-BO     : -2.84% (p=0.0371*, d=-0.74)
+    vs SMAC      : +0.05% (p=0.1309, d=0.01)
+
+  [AUSTRALIAN]
+  ------------------------------------------------------------
+  Random          92.99% ± 0.51%
+  TPE             94.56% ± 0.77%
+  GP-BO           96.55% ± 0.19%
+  SMAC            94.15% ± 0.59%
+  ECHO            95.40% ± 0.91%
+
+  Statistical Tests (ECHO vs others):
+    vs Random    : +2.41% (p=0.0020**, d=3.28)
+    vs TPE       : +0.85% (p=0.0488*, d=1.01)
+    vs GP-BO     : -1.15% (p=0.0059**, d=-1.76)
+    vs SMAC      : +1.25% (p=0.0098**, d=1.64)
+
+--------------------------------------------------------------------------------
+  6. OVERALL STATISTICAL ANALYSIS
+--------------------------------------------------------------------------------
+
+  Overall Means:
+    Random          90.74% ± 6.38%
+    TPE             92.90% ± 5.26%
+    GP-BO           94.93% ± 3.93%
+    SMAC            92.21% ± 5.96%
+    ECHO            93.52% ± 5.63%
+
+  Pairwise Comparisons (ECHO vs others):
+  ---------------------------------------------------------------------------
+  Comparison               Diff     p-Wilcox    p-ttest    Cohen d       Effect      W/T/L
+  ---------------------------------------------------------------------------
+  ECHO vs Random     +2.77%    0.0000***    0.0137    0.461        small    58/0/2
+  ECHO vs TPE        +0.62%    0.0011**     0.5390    0.113   negligible    45/0/15
+  ECHO vs GP-BO      -1.41%    0.0001***    0.1171    -0.291        small    21/0/39
+  ECHO vs SMAC       +1.30%    0.0002***    0.2237    0.225        small    48/0/12
+
+  (* p<0.05, ** p<0.01, *** p<0.001)
+
+--------------------------------------------------------------------------------
+  7. CONVERGENCE ANALYSIS
+--------------------------------------------------------------------------------
+
+  Trial         Random       TPE     GP-BO      SMAC      ECHO
+  ----------------------------------------------------------------------
+  10            86.00%    86.00%    85.38%    85.38%    85.70%
+  20            88.31%    89.20%    90.34%    89.57%    89.33%
+  30            89.16%    90.13%    92.35%    90.54%    90.80%
+  40            89.77%    90.92%    93.78%    91.28%    91.70%
+  50            90.09%    91.25%    94.21%    91.64%    92.17%
+  75            90.46%    92.44%    94.82%    92.07%    92.86%
+  100           90.74%    92.90%    94.93%    92.21%    93.52%
+
+--------------------------------------------------------------------------------
+  8. TIMING INFORMATION
+--------------------------------------------------------------------------------
+
+  Random          0.1s ± 0.0s per run
+  TPE             0.7s ± 0.0s per run
+  GP-BO           50.4s ± 11.4s per run
+  SMAC            12.5s ± 0.1s per run
+  ECHO            13.7s ± 1.6s per run
+
+  Total experiment time: 77.3 minutes
+
+--------------------------------------------------------------------------------
+  9. OUTPUT FILES
+--------------------------------------------------------------------------------
+
+  Directory: output_extendedv2/Experiment_16
+
+  Plots:
+    - Experiment_16_convergence_curves.png
+    - Experiment_16_boxplot_comparison.png
+    - Experiment_16_summary_barplot.png
+    - Experiment_16_win_rate_heatmap.png
+
+  Data:
+    - Experiment_16_results.json
+    - Experiment_16_config.json
+
+================================================================================
+  END OF REPORT - EXPERIMENT_16
+================================================================================

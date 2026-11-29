@@ -1,0 +1,28 @@
+==============================================================================
+ECHO MAIN EXPERIMENT REPORT (predictions logged)
+Generated: 2026-11-29 19:06:43
+Config: 9 datasets x 20 seeds x 50 trials, methods: random,tpe,gpbo,smac,echo
+==============================================================================
+
+OVERALL BEST ACCURACY (mean +- sd over dataset x seed runs)
+  random    79.786 +- 18.100   (n=180,   0.1s/run)
+  tpe       82.373 +- 16.780   (n=180,   0.5s/run)
+  gpbo      85.891 +- 15.310   (n=180,  35.8s/run)
+  smac      82.635 +- 16.654   (n=180,   8.8s/run)
+  echo      83.875 +- 15.927   (n=180,   8.1s/run)
+
+PAIRED COMPARISONS (echo vs baseline, Wilcoxon, Holm-corrected)
+  vs random   diff= +4.089  p=0.00000  p_holm=0.00000  dz=0.79  W/L=164/16
+  vs gpbo     diff= -2.016  p=0.00000  p_holm=0.00000  dz=-0.51  W/L=49/131
+  vs tpe      diff= +1.502  p=0.00000  p_holm=0.00000  dz=0.33  W/L=132/48
+  vs smac     diff= +1.240  p=0.00000  p_holm=0.00000  dz=0.28  W/L=132/48
+
+PREDICTION FAITHFULNESS (ECHO's stated expectations vs outcomes)
+  claims made: 7313 of 9000 ECHO proposals (81.3%)
+  MAE:  1.210 accuracy points
+  bias: -0.173 (negative = ECHO over-promises)
+  Pearson r(pred, actual): 0.986
+  95% interval coverage: 88.3%
+  MAE early trials: 2.014
+  MAE mid   trials: 0.910
+  MAE late  trials: 0.704

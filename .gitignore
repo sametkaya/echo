@@ -1,0 +1,44 @@
+# Public release of the CF-HPO code and logs.
+# This is an allowlist: everything in the folder stays local unless it is
+# listed below. To publish another file or folder, add a "!/path" line for it.
+
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/requirements.txt
+
+# Sampler, baselines, and the runner of the ablation and budget experiments
+!/echo_sampler.py
+!/experiment_manager.py
+
+# Logs of the ablation and budget experiments (plots are regenerated on demand)
+!/output_extendedv2/
+/output_extendedv2/*/plots/
+
+# Experiment suite of the paper with its per-trial logs
+!/paper1_experiments/
+/paper1_experiments/*
+!/paper1_experiments/run_echo_main_predlog.py
+!/paper1_experiments/run_additional_experiments.py
+!/paper1_experiments/compute_faithfulness_scores.py
+!/paper1_experiments/derive_aggregates.py
+!/paper1_experiments/make_fig_convergence.py
+!/paper1_experiments/make_fig_faithfulness.py
+!/paper1_experiments/make_fig_surrogates.py
+!/paper1_experiments/run_followup_experiments.py
+!/paper1_experiments/compute_followup_tables.py
+!/paper1_experiments/time_samplers.py
+!/paper1_experiments/results_echo/
+!/paper1_experiments/results_additional/
+!/paper1_experiments/results_followup/
+
+# Never published, wherever they appear
+__pycache__/
+*.py[cod]
+_smoke_ckpts/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

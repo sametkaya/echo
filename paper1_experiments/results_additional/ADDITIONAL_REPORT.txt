@@ -1,0 +1,107 @@
+==============================================================================
+CF-HPO ADDITIONAL EXPERIMENTS REPORT
+Generated: 2026-11-29 19:14:41
+==============================================================================
+
+FAITHFULNESS AT SELECTED POINTS (lcbench main protocol)
+Sampler                  claims      MAE     bias  95% cover  median task r
+CF-HPO (restart)           7313    1.210   -0.173      88.3%          0.915
+CF-HPO (ucb)               5678    1.160   -0.208      88.2%          0.890
+GP-BO (EI point)           7200    4.372   -0.843      94.3%          0.712
+SMAC-style greedy          7200    2.692   +0.007      92.6%          0.509
+RF+EI (EI point)           7200    5.589   +2.047      97.6%          0.553
+  (persistence references, skill, CRPS and interval scores: python3 paper1_experiments/compute_faithfulness_scores.py)
+
+UCB VARIANT ON THE MAIN PROTOCOL (paired vs existing runs)
+  echo_ucb mean best: 84.467 +- 15.886 (n=180)
+  echo_ucb vs echo   diff= +0.592 p=0.12082 dz=+0.16 W/L=104/76 (n=180)
+  echo_ucb vs gpbo   diff= -1.424 p=0.00000 dz=-0.53 W/L=52/128 (n=180)
+  echo_ucb vs tpe    diff= +2.094 p=0.00000 dz=+0.56 W/L=140/40 (n=180)
+  echo_ucb vs smac   diff= +1.832 p=0.00000 dz=+0.49 W/L=142/38 (n=180)
+
+RF+EI (SMAC-style with expected improvement) ON THE MAIN PROTOCOL
+  rfei mean best: 82.865 +- 15.989 (n=180, 9.6s/run)
+  echo vs rfei   diff= +1.011 p=0.00000 dz=+0.25 W/L=132/48 (n=180)
+  rfei vs gpbo   diff= -3.027 p=0.00000 dz=-0.87 W/L=27/153 (n=180)
+  rfei vs tpe    diff= +0.492 p=0.11089 dz=+0.13 W/L=92/88 (n=180)
+  rfei vs smac   diff= +0.230 p=0.79157 dz=+0.06 W/L=82/98 (n=180)
+  rfei vs random diff= +3.078 p=0.00000 dz=+0.67 W/L=146/34 (n=180)
+  per task: australian 93.49 (0.80), blood-transfusion 83.41 (2.04), credit-g 88.26 (3.01), helena 44.83 (3.99), higgs 70.82 (2.95), jannis 79.87 (2.75), kc1 89.41 (4.37), segment 98.59 (0.38), vehicle 97.10 (0.41)
+
+FAMILY: iaml_ranger [orig2: 2 instances, 240 runs] (AUC x 100)
+  random    96.188 +-  2.086 (n=40,   0.1s/run)
+  tpe       96.264 +-  2.109 (n=40,   0.4s/run)
+  gpbo      96.288 +-  2.150 (n=40,  21.3s/run)
+  smac      96.258 +-  2.149 (n=40,   8.9s/run)
+  rfei      96.304 +-  2.111 (n=40,   9.2s/run)
+  echo      96.349 +-  2.094 (n=40,   6.8s/run)
+  echo vs random diff= +0.162 p=0.00000 p_holm=0.00000 dz=+1.89 W/L=40/0 (n=40)
+  echo vs tpe    diff= +0.085 p=0.00002 p_holm=0.00005 dz=+0.72 W/L=35/5 (n=40)
+  echo vs gpbo   diff= +0.062 p=0.00068 p_holm=0.00135 dz=+0.56 W/L=28/12 (n=40)
+  echo vs smac   diff= +0.091 p=0.00000 p_holm=0.00000 dz=+0.86 W/L=38/2 (n=40)
+  echo vs rfei   diff= +0.045 p=0.00105 p_holm=0.00135 dz=+0.49 W/L=29/11 (n=40)
+  instance 40981  random=94.103 tpe=94.157 gpbo=94.138 smac=94.111 rfei=94.194 echo=94.257
+  instance 41146  random=98.273 tpe=98.372 gpbo=98.437 smac=98.405 rfei=98.414 echo=98.442
+  echo faithfulness: claims=1632 MAE=0.168 bias=-0.061 cover95=89.5% r_task=0.443
+  rfei faithfulness: claims=1600 MAE=1.195 bias=+0.455 cover95=97.4% r_task=0.422
+
+FAMILY: iaml_ranger [all: 4 instances, 480 runs] (AUC x 100)
+  random    92.798 +-  5.912 (n=80,   0.1s/run)
+  tpe       93.025 +-  5.803 (n=80,   0.5s/run)
+  gpbo      93.311 +-  5.476 (n=80,  21.1s/run)
+  smac      93.147 +-  5.638 (n=80,   9.0s/run)
+  rfei      93.164 +-  5.653 (n=80,   9.2s/run)
+  echo      93.269 +-  5.613 (n=80,   7.2s/run)
+  echo vs random diff= +0.471 p=0.00000 p_holm=0.00000 dz=+1.08 W/L=80/0 (n=80)
+  echo vs tpe    diff= +0.244 p=0.00000 p_holm=0.00000 dz=+0.74 W/L=72/8 (n=80)
+  echo vs gpbo   diff= -0.042 p=0.70120 p_holm=0.70120 dz=-0.14 W/L=40/40 (n=80)
+  echo vs smac   diff= +0.122 p=0.00000 p_holm=0.00000 dz=+0.45 W/L=71/9 (n=80)
+  echo vs rfei   diff= +0.106 p=0.00002 p_holm=0.00004 dz=+0.28 W/L=57/23 (n=80)
+  instance 40981  random=94.103 tpe=94.157 gpbo=94.138 smac=94.111 rfei=94.194 echo=94.257
+  instance 41146  random=98.273 tpe=98.372 gpbo=98.437 smac=98.405 rfei=98.414 echo=98.442
+  instance 1489   random=95.929 tpe=96.258 gpbo=96.469 smac=96.324 rfei=96.315 echo=96.478
+  instance 1067   random=82.887 tpe=83.314 gpbo=84.201 smac=83.749 rfei=83.731 echo=83.901
+  echo faithfulness: claims=3254 MAE=0.133 bias=-0.021 cover95=87.0% r_task=0.858
+  rfei faithfulness: claims=3200 MAE=0.858 bias=+0.304 cover95=97.5% r_task=0.601
+
+FAMILY: rbv2_xgboost [orig2: 2 instances, 240 runs] (AUC x 100)
+  random    96.416 +-  1.838 (n=40,   0.1s/run)
+  tpe       96.689 +-  1.813 (n=40,   0.6s/run)
+  gpbo      96.632 +-  1.851 (n=40,  62.1s/run)
+  smac      96.633 +-  1.847 (n=40,  10.2s/run)
+  rfei      96.550 +-  1.792 (n=40,  10.5s/run)
+  echo      96.798 +-  1.869 (n=40,   6.0s/run)
+  echo vs random diff= +0.382 p=0.00000 p_holm=0.00000 dz=+1.18 W/L=34/6 (n=40)
+  echo vs tpe    diff= +0.109 p=0.03208 p_holm=0.03208 dz=+0.33 W/L=25/15 (n=40)
+  echo vs gpbo   diff= +0.166 p=0.00792 p_holm=0.01584 dz=+0.47 W/L=26/14 (n=40)
+  echo vs smac   diff= +0.165 p=0.00089 p_holm=0.00267 dz=+0.59 W/L=31/9 (n=40)
+  echo vs rfei   diff= +0.248 p=0.00001 p_holm=0.00003 dz=+0.88 W/L=31/9 (n=40)
+  instance 40981  random=94.585 tpe=94.885 gpbo=94.796 smac=94.801 rfei=94.770 echo=94.947
+  instance 41146  random=98.247 tpe=98.494 gpbo=98.467 smac=98.465 rfei=98.329 echo=98.649
+  echo faithfulness: claims=1634 MAE=1.614 bias=-0.715 cover95=95.6% r_task=0.088
+  rfei faithfulness: claims=1600 MAE=9.182 bias=+0.839 cover95=91.4% r_task=0.129
+
+FAMILY: rbv2_xgboost [all: 10 instances, 1200 runs] (AUC x 100)
+  random    89.513 +-  8.263 (n=200,   0.1s/run)
+  tpe       90.508 +-  7.850 (n=200,   0.7s/run)
+  gpbo      91.977 +-  7.359 (n=200,  95.5s/run)
+  smac      90.963 +-  7.699 (n=200,  10.3s/run)
+  rfei      90.564 +-  7.870 (n=200,  10.5s/run)
+  echo      91.169 +-  7.453 (n=200,   7.2s/run)
+  echo vs random diff= +1.656 p=0.00000 p_holm=0.00000 dz=+0.61 W/L=176/18 (n=200)
+  echo vs tpe    diff= +0.661 p=0.00000 p_holm=0.00000 dz=+0.28 W/L=127/57 (n=200)
+  echo vs gpbo   diff= -0.807 p=0.25712 p_holm=0.25712 dz=-0.29 W/L=94/91 (n=200)
+  echo vs smac   diff= +0.206 p=0.00000 p_holm=0.00000 dz=+0.09 W/L=135/50 (n=200)
+  echo vs rfei   diff= +0.605 p=0.00000 p_holm=0.00000 dz=+0.28 W/L=142/42 (n=200)
+  instance 40981  random=94.585 tpe=94.885 gpbo=94.796 smac=94.801 rfei=94.770 echo=94.947
+  instance 41146  random=98.247 tpe=98.494 gpbo=98.467 smac=98.465 rfei=98.329 echo=98.649
+  instance 40984  random=99.423 tpe=99.544 gpbo=99.502 smac=99.503 rfei=99.438 echo=99.576
+  instance 54     random=92.610 tpe=93.468 gpbo=93.867 smac=93.313 rfei=93.076 echo=93.802
+  instance 1067   random=84.023 tpe=84.780 gpbo=84.958 smac=84.908 rfei=84.682 echo=85.386
+  instance 31     random=78.097 tpe=79.836 gpbo=81.228 smac=80.277 rfei=79.797 echo=81.157
+  instance 1464   random=77.702 tpe=78.634 gpbo=78.957 smac=78.847 rfei=78.589 echo=79.438
+  instance 23512  random=81.701 tpe=83.955 gpbo=92.040 smac=84.832 rfei=84.093 echo=86.346
+  instance 41169  random=99.241 tpe=100.000 gpbo=100.000 smac=99.950 rfei=99.990 echo=99.882
+  instance 41168  random=89.504 tpe=91.488 gpbo=95.950 smac=94.736 rfei=92.882 echo=92.510
+  echo faithfulness: claims=8133 MAE=1.099 bias=-0.287 cover95=95.2% r_task=0.622
+  rfei faithfulness: claims=8000 MAE=5.508 bias=+1.114 cover95=95.7% r_task=0.371

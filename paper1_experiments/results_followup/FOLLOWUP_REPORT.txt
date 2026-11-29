@@ -1,0 +1,266 @@
+==============================================================================
+CF-HPO FOLLOW-UP ANALYSES
+==============================================================================
+
+TASK LABELS (label in code and logs -> OpenML task -> dataset)
+  segment            167149  kr-vs-kp
+  vehicle            167185  cnae-9
+  kc1                167181  kc1
+  credit-g           167190  phoneme
+  blood-transfusion  167184  blood-transfusion-service-center
+  australian         167104  Australian
+  higgs              168330  jannis
+  helena             168329  helena
+  jannis             168331  volkert
+
+ACCOUNTING: main (180 runs, 9000 proposals; 180 runs identical to the released logs)
+  branches: cf 6783, warmup 900, explore_random 778, cf_noise 530, tpe_fallback 5, restart 4
+  changed coordinates: cf:0 11, cf:1 4785, cf:2 1987, cf_noise:1 313, cf_noise:2 216, cf_noise:3 1
+  claims as stated   n= 7313  MAE 1.21  pers. 1.02  skill -0.18  bias -0.17  CRPS 1.06  IS95 16.8  cover 88.3%
+  claims re-scored   n= 7313  MAE 1.18  pers. 1.02  skill -0.16  bias -0.09  CRPS 1.01  IS95 14.0  cover 93.5%
+  plain steps        n= 6783  MAE 1.21  pers. 1.01  skill -0.20  bias -0.10  CRPS 1.05  IS95 14.5  cover 93.9%
+  noise steps stated n=  530  MAE 1.23  pers. 1.22  skill -0.01  bias -1.05  CRPS 1.20  IS95 46.0  cover 16.6%
+  noise steps resc.  n=  530  MAE 0.84  pers. 1.22  skill +0.31  bias +0.10  CRPS 0.62  IS95 7.0  cover 88.1%
+
+ACCOUNTING: ucb (180 runs, 9000 proposals; 180 runs identical to the released logs)
+  branches: cf 5272, explore_ucb 2420, warmup 900, cf_noise 406, tpe_fallback 2
+  changed coordinates: cf:0 8, cf:1 3732, cf:2 1532, cf_noise:1 243, cf_noise:2 158, cf_noise:3 5
+  claims as stated   n= 5678  MAE 1.16  pers. 0.95  skill -0.22  bias -0.21  CRPS 0.99  IS95 14.9  cover 88.2%
+  claims re-scored   n= 5678  MAE 1.12  pers. 0.95  skill -0.18  bias -0.14  CRPS 0.94  IS95 12.0  cover 93.1%
+  plain steps        n= 5272  MAE 1.15  pers. 0.93  skill -0.24  bias -0.14  CRPS 0.97  IS95 12.4  cover 93.6%
+  noise steps stated n=  406  MAE 1.26  pers. 1.25  skill -0.01  bias -1.06  CRPS 1.23  IS95 46.3  cover 18.2%
+  noise steps resc.  n=  406  MAE 0.69  pers. 1.25  skill +0.45  bias -0.07  CRPS 0.51  IS95 6.6  cover 86.7%
+
+ACCOUNTING: iaml_ranger (80 runs, 4000 proposals; 80 runs identical to the released logs)
+  branches: cf 3196, warmup 400, explore_random 342, cf_noise 58, restart 4
+  changed coordinates: cf:0 2, cf:1 2481, cf:2 713, cf_noise:1 52, cf_noise:2 6
+  claims as stated   n= 3254  MAE 0.13  pers. 0.11  skill -0.21  bias -0.02  CRPS 0.13  IS95 2.0  cover 87.0%
+  claims re-scored   n= 3254  MAE 0.13  pers. 0.11  skill -0.20  bias -0.02  CRPS 0.13  IS95 1.9  cover 88.5%
+  plain steps        n= 3196  MAE 0.13  pers. 0.11  skill -0.21  bias -0.02  CRPS 0.13  IS95 2.0  cover 88.5%
+  noise steps stated n=   58  MAE 0.07  pers. 0.08  skill +0.08  bias -0.05  CRPS 0.07  IS95 2.9  cover 3.4%
+  noise steps resc.  n=   58  MAE 0.03  pers. 0.08  skill +0.60  bias +0.02  CRPS 0.02  IS95 0.2  cover 87.9%
+
+ACCOUNTING: rbv2_xgboost (200 runs, 10000 proposals; 200 runs identical to the released logs)
+  branches: cf 8092, warmup 1000, explore_random 834, cf_noise 41, restart 33
+  changed coordinates: cf:0 4, cf:1 4450, cf:2 3638, cf_noise:1 17, cf_noise:2 23, cf_noise:3 1
+  claims as stated   n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 1.13  IS95 19.1  cover 95.2%
+  claims re-scored   n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 1.13  IS95 19.1  cover 95.4%
+  plain steps        n= 8092  MAE 1.10  pers. 0.73  skill -0.52  bias -0.29  CRPS 1.13  IS95 19.2  cover 95.5%
+  noise steps stated n=   41  MAE 0.10  pers. 0.05  skill -0.90  bias -0.04  CRPS 0.09  IS95 1.8  cover 43.9%
+  noise steps resc.  n=   41  MAE 0.42  pers. 0.05  skill -6.94  bias +0.32  CRPS 0.30  IS95 2.1  cover 92.7%
+
+GENERATORS: ablation protocol (60 pairs; sparse identical to released CF-HPO in 60)
+  sparse  92.18 (6.85)  vs tpe +0.93 p=0.00339 43/17  vs gpbo -2.03 p=7.03e-05 16/44  vs echo +0.00 p=1 0/0
+          claims stated   n= 2474  MAE 1.14  pers. 0.90  skill -0.27  bias -0.16  CRPS 1.06  IS95 17.2  cover 91.0%
+  dense   93.01 (5.89)  vs tpe +1.76 p=1.59e-06 49/11  vs gpbo -1.20 p=0.046 29/31  vs echo +0.83 p=0.0422 38/22
+          claims stated   n= 2375  MAE 1.49  pers. 1.25  skill -0.20  bias -0.06  CRPS 1.30  IS95 17.3  cover 94.8%
+  global  91.45 (6.11)  vs tpe +0.20 p=0.724 31/29  vs gpbo -2.76 p=8.02e-11 5/55  vs echo -0.73 p=7.25e-05 13/47
+          claims stated   n= 2351  MAE 4.18  pers. 6.05  skill +0.31  bias +0.01  CRPS 3.20  IS95 39.8  cover 92.7%
+
+GENERATORS: main protocol (180 pairs; sparse identical to released CF-HPO in 180)
+  sparse  83.88 (15.93)  vs tpe +1.50 p=1.96e-09 132/48  vs rfei +1.01 p=1.61e-07 132/48  vs gpbo -2.02 p=1.55e-12 49/131  vs echo +0.00 p=1 0/0
+          claims stated   n= 7313  MAE 1.21  pers. 1.02  skill -0.18  bias -0.17  CRPS 1.06  IS95 16.8  cover 88.3%
+  dense   84.41 (15.61)  vs tpe +2.04 p=2.87e-13 137/42  vs rfei +1.55 p=3.37e-11 136/44  vs gpbo -1.48 p=1.23e-06 73/107  vs echo +0.54 p=0.00324 110/69
+          claims stated   n= 7189  MAE 1.50  pers. 1.43  skill -0.05  bias +0.04  CRPS 1.22  IS95 15.0  cover 94.0%
+  global  81.72 (17.47)  vs tpe -0.65 p=0.00121 71/109  vs rfei -1.14 p=0.000116 75/104  vs gpbo -4.17 p=3.35e-30 10/170  vs echo -2.16 p=1.47e-17 28/152
+          claims stated   n= 7190  MAE 4.29  pers. 6.80  skill +0.37  bias +0.16  CRPS 3.18  IS95 34.6  cover 93.6%
+
+NOISY sd0 echo (90 runs)
+  claims as stated   n= 3708  MAE 1.16  pers. 0.99  skill -0.17  bias -0.15  CRPS 1.03  IS95 16.5  cover 88.8%
+  claims re-scored   n= 3708  MAE 1.14  pers. 0.99  skill -0.16  bias -0.07  CRPS 1.00  IS95 14.1  cover 93.3%
+
+NOISY sd0.5 echo (90 runs)
+  claims as stated   n= 3692  MAE 2.61  pers. 2.24  skill -0.16  bias +0.27  CRPS 77.06  IS95 1289.8  cover 85.4%
+  claims re-scored   n= 3692  MAE 2.68  pers. 2.24  skill -0.20  bias +0.42  CRPS 77.10  IS95 1288.6  cover 88.1%
+  MAE against the noise-free outcome 2.56; noise-free value of the reported best 81.39
+
+NOISY sd0.5 echo_noiseaware (90 runs)
+  claims as stated   n= 3690  MAE 1.37  pers. 1.41  skill +0.03  bias -0.24  CRPS 1.15  IS95 16.9  cover 89.6%
+  claims re-scored   n= 3690  MAE 1.37  pers. 1.41  skill +0.03  bias -0.13  CRPS 1.13  IS95 14.8  cover 91.2%
+  MAE against the noise-free outcome 1.25; noise-free value of the reported best 82.54
+
+NOISY sd1 echo (90 runs)
+  claims as stated   n= 3643  MAE 3.21  pers. 3.06  skill -0.05  bias +0.03  CRPS 51.18  IS95 855.8  cover 79.3%
+  claims re-scored   n= 3643  MAE 3.48  pers. 3.06  skill -0.14  bias +0.62  CRPS 51.31  IS95 851.0  cover 87.0%
+  MAE against the noise-free outcome 3.07; noise-free value of the reported best 81.34
+
+NOISY sd1 echo_noiseaware (90 runs)
+  claims as stated   n= 3674  MAE 1.80  pers. 2.15  skill +0.16  bias -0.43  CRPS 1.46  IS95 21.5  cover 89.0%
+  claims re-scored   n= 3674  MAE 1.75  pers. 2.15  skill +0.19  bias -0.27  CRPS 1.39  IS95 17.5  cover 91.0%
+  MAE against the noise-free outcome 1.49; noise-free value of the reported best 81.43
+
+RECALIBRATION: lcbench_default
+  as_logged          n= 7313  MAE 1.21  pers. 1.02  skill -0.18  bias -0.17  CRPS 1.06  IS95 16.8  cover 88.3%
+  shrunk_mean        n= 7313  MAE 1.01  pers. 1.02  skill +0.02  bias -0.41  CRPS 0.99  IS95 16.7  cover 85.9%  (mean w 0.33, median c 1.00)
+  widened_spread     n= 7313  MAE 1.21  pers. 1.02  skill -0.18  bias -0.17  CRPS 207.40  IS95 3477.9  cover 92.2%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 7313  MAE 1.01  pers. 1.02  skill +0.02  bias -0.41  CRPS 208.27  IS95 3493.3  cover 91.7%  (mean w 0.33, median c 1.00)
+  best fixed weight in hindsight: w = 0.2, skill +0.012
+
+RECALIBRATION: lcbench_ucb
+  as_logged          n= 5678  MAE 1.16  pers. 0.95  skill -0.22  bias -0.21  CRPS 0.99  IS95 14.9  cover 88.2%
+  shrunk_mean        n= 5678  MAE 0.96  pers. 0.95  skill -0.00  bias -0.38  CRPS 0.92  IS95 15.0  cover 85.9%  (mean w 0.26, median c 1.00)
+  widened_spread     n= 5678  MAE 1.16  pers. 0.95  skill -0.22  bias -0.21  CRPS 43.51  IS95 727.9  cover 91.6%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 5678  MAE 0.96  pers. 0.95  skill -0.00  bias -0.38  CRPS 43.45  IS95 728.1  cover 91.1%  (mean w 0.26, median c 1.00)
+  best fixed weight in hindsight: w = 0.1, skill +0.004
+
+RECALIBRATION: iaml_ranger
+  as_logged          n= 3254  MAE 0.13  pers. 0.11  skill -0.21  bias -0.02  CRPS 0.13  IS95 2.0  cover 87.0%
+  shrunk_mean        n= 3254  MAE 0.10  pers. 0.11  skill +0.12  bias -0.04  CRPS 0.13  IS95 2.1  cover 70.0%  (mean w 0.39, median c 1.00)
+  widened_spread     n= 3254  MAE 0.13  pers. 0.11  skill -0.21  bias -0.02  CRPS 1.26  IS95 20.9  cover 91.5%  (mean w 1.00, median c 1.12)
+  shrunk_and_widened n= 3254  MAE 0.10  pers. 0.11  skill +0.12  bias -0.04  CRPS 1.27  IS95 21.3  cover 86.7%  (mean w 0.39, median c 2.08)
+  best fixed weight in hindsight: w = 0.2, skill +0.031
+
+RECALIBRATION: rbv2_xgboost
+  as_logged          n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 1.13  IS95 19.1  cover 95.2%
+  shrunk_mean        n= 8133  MAE 0.77  pers. 0.72  skill -0.06  bias -0.49  CRPS 1.04  IS95 19.0  cover 95.7%  (mean w 0.23, median c 1.00)
+  widened_spread     n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 4.35  IS95 73.2  cover 95.8%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 8133  MAE 0.77  pers. 0.72  skill -0.06  bias -0.49  CRPS 4.25  IS95 72.7  cover 96.2%  (mean w 0.23, median c 1.00)
+  best fixed weight in hindsight: w = 0.0, skill +0.000
+
+RECALIBRATION: lcbench_default_rescored
+  as_logged          n= 7313  MAE 1.18  pers. 1.02  skill -0.16  bias -0.09  CRPS 1.01  IS95 14.0  cover 93.5%
+  shrunk_mean        n= 7313  MAE 0.97  pers. 1.02  skill +0.05  bias -0.37  CRPS 0.96  IS95 14.3  cover 90.2%  (mean w 0.35, median c 1.00)
+  widened_spread     n= 7313  MAE 1.18  pers. 1.02  skill -0.16  bias -0.09  CRPS 1.13  IS95 15.8  cover 94.7%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 7313  MAE 0.97  pers. 1.02  skill +0.05  bias -0.37  CRPS 1.09  IS95 16.0  cover 93.0%  (mean w 0.35, median c 1.00)
+  best fixed weight in hindsight: w = 0.2, skill +0.021
+
+RECALIBRATION: lcbench_ucb_rescored
+  as_logged          n= 5678  MAE 1.12  pers. 0.95  skill -0.18  bias -0.14  CRPS 0.94  IS95 12.0  cover 93.1%
+  shrunk_mean        n= 5678  MAE 0.93  pers. 0.95  skill +0.02  bias -0.35  CRPS 0.89  IS95 12.8  cover 90.0%  (mean w 0.29, median c 1.00)
+  widened_spread     n= 5678  MAE 1.12  pers. 0.95  skill -0.18  bias -0.14  CRPS 0.99  IS95 12.8  cover 94.3%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 5678  MAE 0.93  pers. 0.95  skill +0.02  bias -0.35  CRPS 0.98  IS95 13.8  cover 92.6%  (mean w 0.29, median c 1.00)
+  best fixed weight in hindsight: w = 0.2, skill +0.011
+
+RECALIBRATION: iaml_ranger_rescored
+  as_logged          n= 3254  MAE 0.13  pers. 0.11  skill -0.20  bias -0.02  CRPS 0.13  IS95 1.9  cover 88.5%
+  shrunk_mean        n= 3254  MAE 0.10  pers. 0.11  skill +0.12  bias -0.04  CRPS 0.12  IS95 2.1  cover 71.3%  (mean w 0.39, median c 1.00)
+  widened_spread     n= 3254  MAE 0.13  pers. 0.11  skill -0.20  bias -0.02  CRPS 0.14  IS95 2.1  cover 92.4%  (mean w 1.00, median c 1.07)
+  shrunk_and_widened n= 3254  MAE 0.10  pers. 0.11  skill +0.12  bias -0.04  CRPS 0.16  IS95 2.6  cover 87.1%  (mean w 0.39, median c 1.82)
+  best fixed weight in hindsight: w = 0.2, skill +0.033
+
+RECALIBRATION: rbv2_xgboost_rescored
+  as_logged          n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 1.13  IS95 19.1  cover 95.4%
+  shrunk_mean        n= 8133  MAE 0.77  pers. 0.72  skill -0.06  bias -0.49  CRPS 1.04  IS95 19.0  cover 95.9%  (mean w 0.23, median c 1.00)
+  widened_spread     n= 8133  MAE 1.10  pers. 0.72  skill -0.52  bias -0.29  CRPS 1.28  IS95 21.6  cover 96.0%  (mean w 1.00, median c 1.00)
+  shrunk_and_widened n= 8133  MAE 0.77  pers. 0.72  skill -0.06  bias -0.49  CRPS 1.17  IS95 21.1  cover 96.3%  (mean w 0.23, median c 1.00)
+  best fixed weight in hindsight: w = 0.0, skill +0.000
+
+RECALIBRATION: lcbench_noise_aware_sd0p5
+  as_logged          n= 3690  MAE 1.37  pers. 1.41  skill +0.03  bias -0.13  CRPS 1.13  IS95 14.8  cover 91.2%
+  shrunk_mean        n= 3690  MAE 1.26  pers. 1.41  skill +0.10  bias -0.53  CRPS 1.10  IS95 15.3  cover 90.0%  (mean w 0.40, median c 1.00)
+  widened_spread     n= 3690  MAE 1.37  pers. 1.41  skill +0.03  bias -0.13  CRPS 5.48  IS95 88.0  cover 94.1%  (mean w 1.00, median c 1.11)
+  shrunk_and_widened n= 3690  MAE 1.26  pers. 1.41  skill +0.10  bias -0.53  CRPS 5.46  IS95 88.2  cover 93.7%  (mean w 0.40, median c 1.14)
+  best fixed weight in hindsight: w = 0.5, skill +0.085
+
+RECALIBRATION: lcbench_noise_aware_sd1
+  as_logged          n= 3674  MAE 1.75  pers. 2.15  skill +0.19  bias -0.27  CRPS 1.39  IS95 17.5  cover 91.0%
+  shrunk_mean        n= 3674  MAE 1.74  pers. 2.15  skill +0.19  bias -0.83  CRPS 1.43  IS95 18.5  cover 89.5%  (mean w 0.49, median c 1.00)
+  widened_spread     n= 3674  MAE 1.75  pers. 2.15  skill +0.19  bias -0.27  CRPS 7.08  IS95 113.0  cover 94.0%  (mean w 1.00, median c 1.17)
+  shrunk_and_widened n= 3674  MAE 1.74  pers. 2.15  skill +0.19  bias -0.83  CRPS 7.10  IS95 113.4  cover 93.5%  (mean w 0.49, median c 1.24)
+  best fixed weight in hindsight: w = 0.8, skill +0.199
+
+TASK LEVEL (main comparison)
+  method   mean rank of task means / within pairs / normalized score
+  random   6.00 / 5.45 / 0.00
+  tpe      4.00 / 3.81 / 0.48
+  smac     3.78 / 3.67 / 0.49
+  rfei     4.00 / 3.81 / 0.46
+  gpbo     1.11 / 1.65 / 0.98
+  echo     2.11 / 2.62 / 0.71
+  Friedman over tasks: p = 5.5e-07
+  CF-HPO vs random tasks 9/0 (Wilcoxon over tasks p=0.004), pairs 164/16
+  CF-HPO vs tpe    tasks 9/0 (Wilcoxon over tasks p=0.004), pairs 132/48
+  CF-HPO vs smac   tasks 8/1 (Wilcoxon over tasks p=0.027), pairs 132/48
+  CF-HPO vs rfei   tasks 8/1 (Wilcoxon over tasks p=0.012), pairs 132/48
+  CF-HPO vs gpbo   tasks 1/8 (Wilcoxon over tasks p=0.012), pairs 49/131
+  shared winning pairs: {'tpe&smac': 112, 'tpe&rfei': 106, 'smac&rfei': 110}
+  iaml_ranger: CF-HPO - GP-BO -0.04, 95% CI [-0.11, +0.03], TOST (margin 0.5) p=4.46e-26
+  rbv2_xgboost: CF-HPO - GP-BO -0.81, 95% CI [-1.19, -0.42], TOST (margin 0.5) p=0.94
+  sampler seconds per run: {'lcbench': {'echo': 8.1, 'gpbo': 35.8}, 'iaml_ranger': {'echo': 7.2, 'gpbo': 21.1}, 'rbv2_xgboost': {'echo': 7.2, 'gpbo': 95.5}}
+
+REFERENCE: Optuna GPSampler, default settings, lcbench (180 runs)
+  best 86.19 (14.93), 7.0 s per run
+  minus random +6.40  p=2.78e-31  dz=+1.25  W/L 179/1 (ties 0)
+  minus tpe    +3.82  p=1.78e-26  dz=+0.93  W/L 162/18 (ties 0)
+  minus smac   +3.56  p=2.99e-25  dz=+0.84  W/L 165/15 (ties 0)
+  minus rfei   +3.33  p=2.54e-26  dz=+0.94  W/L 167/13 (ties 0)
+  minus gpbo   +0.30  p=0.0177  dz=+0.13  W/L 106/65 (ties 9)
+  minus echo   +2.32  p=9.87e-15  dz=+0.60  W/L 132/48 (ties 0)
+  tasks with the higher mean: {'gpbo': 6, 'echo': 9} of 9
+
+REFERENCE: Optuna GPSampler, default settings, iaml_ranger (80 runs)
+  best 93.32 (5.48), 7.0 s per run
+  minus random +0.52  p=6.87e-13  dz=+0.98  W/L 70/7 (ties 3)
+  minus tpe    +0.29  p=6.07e-10  dz=+0.75  W/L 68/10 (ties 2)
+  minus smac   +0.17  p=4.65e-10  dz=+0.65  W/L 69/11 (ties 0)
+  minus rfei   +0.15  p=8.18e-06  dz=+0.44  W/L 60/20 (ties 0)
+  minus gpbo   +0.00  p=0.571  dz=+0.04  W/L 42/38 (ties 0)
+  minus echo   +0.05  p=0.649  dz=+0.17  W/L 44/36 (ties 0)
+  CF-HPO minus reference -0.05, 95% CI [-0.11, +0.02], TOST (margin 0.5) p=3.53e-29
+
+REFERENCE: Optuna GPSampler, default settings, rbv2_xgboost (200 runs)
+  best 91.83 (7.24), 6.2 s per run
+  minus random +2.31  p=4.79e-26  dz=+0.70  W/L 160/31 (ties 9)
+  minus tpe    +1.32  p=1.65e-08  dz=+0.46  W/L 111/69 (ties 20)
+  minus smac   +0.86  p=2.35e-06  dz=+0.36  W/L 106/75 (ties 19)
+  minus rfei   +1.26  p=2.81e-11  dz=+0.44  W/L 126/55 (ties 19)
+  minus gpbo   -0.15  p=0.396  dz=-0.07  W/L 87/94 (ties 19)
+  minus echo   +0.66  p=0.726  dz=+0.25  W/L 87/97 (ties 16)
+  CF-HPO minus reference -0.66, 95% CI [-1.02, -0.30], TOST (margin 0.5) p=0.803
+
+TEXT: main comparison, CF-HPO minus method (Holm over the five baselines)
+  random  79.79 (18.10)  +4.09  p_holm=7.3e-22  dz=+0.79  W/L 164/16
+  tpe     82.37 (16.78)  +1.50  p_holm=5.9e-09  dz=+0.33  W/L 132/48
+  smac    82.64 (16.65)  +1.24  p_holm=6.8e-08  dz=+0.28  W/L 132/48
+  rfei    82.86 (15.99)  +1.01  p_holm=1.6e-07  dz=+0.25  W/L 132/48
+  gpbo    85.89 (15.31)  -2.02  p_holm=6.2e-12  dz=-0.51  W/L 49/131
+  echo    83.88 (15.93)
+
+TEXT: per-task mean (sd)
+  Australian                        random 92.27 (0.76)  tpe 93.96 (0.81)  smac 93.75 (0.51)  rfei 93.49 (0.80)  gpbo 95.93 (0.48)  echo 94.94 (0.93)  optuna_gp 95.62 (0.63)
+  blood-transfusion-service-center  random 79.25 (2.84)  tpe 82.07 (3.16)  smac 83.35 (1.40)  rfei 83.41 (2.04)  gpbo 86.49 (1.06)  echo 82.88 (4.46)  optuna_gp 86.72 (1.36)
+  cnae-9                            random 96.66 (0.43)  tpe 97.29 (0.36)  smac 97.25 (0.19)  rfei 97.10 (0.41)  gpbo 97.38 (0.28)  echo 97.51 (0.26)  optuna_gp 97.59 (0.16)
+  helena                            random 36.99 (4.01)  tpe 41.91 (4.20)  smac 42.98 (3.64)  rfei 44.83 (3.99)  gpbo 48.50 (2.27)  echo 46.60 (5.97)  optuna_gp 49.87 (4.14)
+  jannis                            random 68.15 (1.85)  tpe 71.53 (1.55)  smac 70.64 (2.82)  rfei 70.82 (2.95)  gpbo 73.23 (1.96)  echo 71.59 (2.29)  optuna_gp 73.61 (2.34)
+  kc1                               random 88.29 (2.72)  tpe 89.97 (3.37)  smac 90.17 (5.28)  rfei 89.41 (4.37)  gpbo 93.74 (0.71)  echo 90.32 (5.58)  optuna_gp 93.85 (0.66)
+  kr-vs-kp                          random 98.15 (0.33)  tpe 98.88 (0.32)  smac 98.78 (0.52)  rfei 98.59 (0.38)  gpbo 99.26 (0.08)  echo 99.18 (0.31)  optuna_gp 99.23 (0.10)
+  phoneme                           random 85.23 (1.47)  tpe 87.29 (2.81)  smac 88.31 (3.73)  rfei 88.26 (3.01)  gpbo 93.51 (1.54)  echo 90.45 (2.95)  optuna_gp 93.21 (2.53)
+  volkert                           random 73.09 (4.30)  tpe 78.47 (1.71)  smac 78.48 (3.11)  rfei 79.87 (2.75)  gpbo 84.99 (2.45)  echo 81.40 (2.55)  optuna_gp 86.01 (0.74)
+
+TEXT: ablation variants minus TPE (60 pairs each)
+  counterfactuals_off    91.30 (6.95)  +0.04  p=0.389  p_holm=0.389  W/L 33/27  95% CI [-0.73, +0.82]  TOST p=0.12
+  sensitivity_noise_off  91.88 (7.03)  +0.63  p=0.00956  p_holm=0.0287  W/L 44/16  95% CI [-0.64, +1.90]  TOST p=0.58
+  strategy_none          91.53 (7.77)  +0.28  p=0.0668  p_holm=0.134  W/L 39/21  95% CI [-1.24, +1.80]  TOST p=0.39
+  strategy_decay         92.91 (5.23)  +1.66  p=1.45e-05  p_holm=0.000116  W/L 46/14  95% CI [+0.84, +2.49]  TOST p=1
+  strategy_restart       92.18 (6.85)  +0.93  p=0.00339  p_holm=0.014  W/L 43/17  95% CI [-0.39, +2.24]  TOST p=0.74
+  strategy_ucb           93.21 (5.18)  +1.96  p=1.59e-07  p_holm=1.59e-06  W/L 51/9  95% CI [+1.06, +2.86]  TOST p=1
+  warmup_3               92.22 (6.45)  +0.97  p=0.00136  p_holm=0.00818  W/L 43/17  95% CI [-0.24, +2.17]  TOST p=0.78
+  warmup_10              92.68 (6.48)  +1.43  p=4.84e-06  p_holm=4.36e-05  W/L 47/13  95% CI [+0.45, +2.40]  TOST p=0.97
+  ratio_0.5              92.08 (6.03)  +0.83  p=0.000253  p_holm=0.00177  W/L 45/15  95% CI [-0.08, +1.73]  TOST p=0.76
+  ratio_0.75             92.04 (6.91)  +0.79  p=0.0028  p_holm=0.014  W/L 43/17  95% CI [-0.45, +2.04]  TOST p=0.68
+  TPE of the same experiments: 91.25 (6.51)
+
+TEXT: iaml_ranger, CF-HPO minus method (Holm over the five baselines; optuna_gp unadjusted)
+  echo      93.27 (5.61)
+  random    92.80 (5.91)  +0.47  p=7.85e-15  p_holm=3.92e-14  W/L 80/0
+  tpe       93.03 (5.80)  +0.24  p=2.53e-11  p_holm=1.01e-10  W/L 72/8
+  smac      93.15 (5.64)  +0.12  p=4.22e-09  p_holm=1.27e-08  W/L 71/9
+  rfei      93.16 (5.65)  +0.11  p=1.97e-05  p_holm=3.93e-05  W/L 57/23
+  gpbo      93.31 (5.48)  -0.04  p=0.701  p_holm=0.701  W/L 40/40
+  optuna_gp 93.32 (5.48)  -0.05  p=0.649  W/L 36/44
+
+TEXT: rbv2_xgboost, CF-HPO minus method (Holm over the five baselines; optuna_gp unadjusted)
+  echo      91.17 (7.45)
+  random    89.51 (8.26)  +1.66  p=1.31e-24  p_holm=6.55e-24  W/L 176/18
+  tpe       90.51 (7.85)  +0.66  p=2.22e-09  p_holm=6.65e-09  W/L 127/57
+  smac      90.96 (7.70)  +0.21  p=1e-07  p_holm=2.01e-07  W/L 135/50
+  rfei      90.56 (7.87)  +0.60  p=1.02e-12  p_holm=4.06e-12  W/L 142/42
+  gpbo      91.98 (7.36)  -0.81  p=0.257  p_holm=0.257  W/L 94/91
+  optuna_gp 91.83 (7.24)  -0.66  p=0.726  W/L 97/87
+
+TEXT: correlation of stated predictions and outcomes (main experiment)
+  pooled 0.986; per task median 0.92 (range 0.63 to 0.95); per run median 0.79 (IQR 0.56 to 0.92, 180 runs)
+
+TEXT: noise study
+  sd0.5: share of stated sd above 50: echo_noiseaware 0.0%, echo 13.0%; noise-aware minus interpolating (noise-free value of the reported best) +1.15 p=1.4e-06 W/L 62/22
+  sd1: share of stated sd above 50: echo_noiseaware 0.0%, echo 8.9%; noise-aware minus interpolating (noise-free value of the reported best) +0.09 p=0.164 W/L 48/38

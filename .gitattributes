@@ -1,0 +1,3 @@
+# The per-trial logs are released byte-for-byte as the experiments wrote them:
+# no end-of-line conversion on any platform.
+* -text

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or the released trial logs, please cite the paper below."
+title: "Echo / CF-HPO: Counterfactual-guided hyperparameter optimization with verifiable outcome predictions"
+authors:
+  - family-names: Taha
+    given-names: Sham
+    affiliation: "Fatih Sultan Mehmet Vakif University"
+  - family-names: Kaya
+    given-names: Samet
+    orcid: "https://orcid.org/0009-0007-0964-686X"
+    affiliation: "Fatih Sultan Mehmet Vakif University"
+repository-code: "https://github.com/sametkaya/echo"
+license: MIT
+preferred-citation:
+  type: article
+  title: "CF-HPO: Counterfactual-guided hyperparameter optimization with verifiable outcome predictions"
+  authors:
+    - family-names: Taha
+      given-names: Sham
+    - family-names: Kaya
+      given-names: Samet
+  journal: "Knowledge-Based Systems"
+  year: 2026
+  notes: "Under review"
